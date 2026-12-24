@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>A Christmas card for you</title>
+    <meta name="description" content="Someone sent you a pop-up Christmas card. Tap to open it." />
+    <meta property="og:title" content="A Christmas card for you" />
+    <meta property="og:description" content="Tap to open it." />
+    <meta name="theme-color" content="#0b4a78" />
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%231c6f9c'/><path d='M16 5l6 9h-3l5 7h-3l4 6H7l4-6H8l5-7h-3z' fill='white'/></svg>" />
+  </head>
+  <body>
+    <canvas id="stage" aria-hidden="true"></canvas>
+
+    <article id="words" class="sr-only" aria-live="polite"></article>
+
+    <p id="clock"><strong id="time"></strong><span id="place"></span><span id="note"></span></p>
+
+    <nav class="controls" aria-label="Card controls">
+      <button id="toggle" type="button">Open card</button>
+      <button id="daynight" type="button" role="switch" aria-checked="false" aria-label="Daytime sky">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 14.5A7.5 7.5 0 0 1 9.5 5a7.5 7.5 0 1 0 9.5 9.5z" fill="currentColor" /></svg>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor" /><path d="M12 2.5v2.6M12 18.9v2.6M2.5 12h2.6M18.9 12h2.6M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8" stroke="currentColor" stroke-width="2" stroke-linecap="round" /></svg>
+      </button>
+      <button id="customise" type="button" aria-expanded="false" aria-controls="editor">Customise</button>
+    </nav>
+
+    <aside id="editor" aria-label="Customise your card" inert>
+      <header>
+        <h1>Customise your card</h1>
+        <button id="done" type="button">Done</button>
+      </header>
+      <form id="form" autocomplete="off">
+        <label>Cover title <input name="cover" /></label>
+        <label>Greeting <input name="greeting" /></label>
+        <label>Message <textarea name="message" rows="3"></textarea></label>
+        <label>Signed by <input name="from" placeholder="Your name" /></label>
+        <label>Button text <input name="button" /></label>
+        <label>Time zone <select name="zone"></select></label>
+        <label>Sky
+          <select name="sky">
+            <option value="auto">Follow the clock</option>
+            <option value="day">Always day</option>
+            <option value="night">Always night</option>
+          </select>
+        </label>
+        <fieldset>
+          <legend>Colours</legend>
+          <div id="themes"></div>
+        </fieldset>
+      </form>
+      <footer>
+        <button id="share" type="button" class="primary">Copy card link</button>
+        <button id="reset" type="button">Start over</button>
+        <p id="status" role="status">The link holds your whole card, so every version gets its own.</p>
+      </footer>
+    </aside>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
